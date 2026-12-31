@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Academics Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:only light;
+--bg:#f7efed;--card:#fffafa;--ink:#2e1a2c;--soft:#6f5670;
+--plum:#7b1f6e;--plumbg:#7b1f6e;--onplum:#fff;--peach:#efcdbf;--lav:#e6dcef;
+--line:#e7d6d6;--ok:#2f7a4f;--okbg:#e2f3e8;--warn:#a1461c;--warnbg:#fbe6dc}
+:root,:root[data-theme]{color-scheme:only light!important}
+html,body{background:#f7efed}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+b,strong{font-weight:500}a{color:var(--plum)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+button,.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:11px 22px;min-height:44px;cursor:pointer;background:var(--plumbg);color:var(--onplum);text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.alt,button.alt{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+button.sm{padding:6px 14px;min-height:36px;font-size:14px}
+button.ghost{background:transparent;color:var(--plum);padding:6px 10px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;font-weight:300;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
+textarea{min-height:90px}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 5px}
+.f{margin-bottom:16px}.hint{font-size:13px;color:var(--soft);font-weight:300;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 18px}
+/* top bar */
+.preview{background:var(--plumbg);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.preview button{background:#fff;color:#7b1f6e;padding:3px 12px;min-height:28px;font-size:13px;margin-left:8px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:66px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:46px;mix-blend-mode:multiply;border-radius:6px}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.main a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-size:15px;font-weight:400}
+@media(max-width:600px){nav.main{margin-left:0;width:100%}nav.main a{padding:6px 10px;font-size:14px}.preview button{margin:4px 0 0}}
+nav.main a.on{background:var(--lav)}
+nav.main a.cta{background:var(--plumbg);color:#fff}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--bg),var(--peach));padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:19px;color:var(--soft);max-width:34em}
+.logo-big{width:100%;border-radius:22px;mix-blend-mode:multiply}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.notice{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:400;margin:18px 0}
+.notice b{font-weight:600}
+section.band{padding:56px 0}
+section.band.lav{background:var(--lav)}
+section.band.plum{background:var(--plumbg);color:#fff}
+section.band.plum h2,section.band.plum h3{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:18px;margin-top:24px}
+.step{background:var(--card);border-radius:18px;padding:20px}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--plumbg);color:#fff;display:grid;place-items:center;font-weight:600;margin-bottom:12px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.svc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.svc span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px}
+.svc span.main{background:#fff;color:#7b1f6e;font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--line)}
+ul.tick li:last-child{border:0}
+ul.tick li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--plum)}
+.fee{font-size:40px;font-weight:600;color:var(--plum)}
+footer{background:#3a1235;color:#f3e3ef;padding:36px 0;font-size:15px}
+footer a{color:#fff}
+/* forms + pages */
+.page{padding-block:36px 64px}
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,34px);max-width:860px;margin:0 auto}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-size:20px;font-weight:600;margin-bottom:14px;padding:0}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:400;cursor:pointer;margin:0}
+.choice input{width:auto;min-height:0}
+.up{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.up .nm{flex:1 1 200px;font-weight:400}
+.up .got{color:var(--ok);font-size:14px}
+.up input[type=file]{flex:1 1 200px;min-height:0;padding:8px;border:0;background:transparent}
+.stop{background:var(--warnbg);color:var(--warn);border-radius:16px;padding:22px}
+.stop h3{color:var(--warn)}
+/* app shell for portal/admin */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-block:28px 64px}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:4px}
+@media(max-width:820px){.side{flex-direction:row;overflow-x:auto}.side button{flex:none}}
+.side button{background:transparent;color:var(--ink);justify-content:flex-start;font-weight:400;border-radius:12px}
+.side button.on{background:var(--plumbg);color:#fff}
+.side .badge{margin-left:auto}
+.badge{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink);white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.no{background:var(--warnbg);color:var(--warn)}.badge.pl{background:var(--plumbg);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:14px;margin-bottom:22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;text-align:left;color:var(--ink);display:block;border-radius:16px}
+.tile .v{font-size:36px;font-weight:600;color:var(--plum);line-height:1.1}
+.tile .l{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;font-size:13px;color:var(--soft);padding:8px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--lav)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar input,.toolbar select{width:auto;flex:1 1 180px}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:400}
+.track{display:flex;gap:0;margin:8px 0 20px;flex-wrap:wrap}
+.track div{flex:1 1 120px;padding:10px 12px;font-size:13px;border-top:4px solid var(--line);color:var(--soft)}
+.track div.done{border-color:var(--plum);color:var(--ink);font-weight:400}
+.docs{list-style:none;padding:0;margin:0}
+.docs li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.docs li .nm{flex:1 1 200px}
+.muted{color:var(--soft);font-size:14px}
+.bars .r{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px;margin:4px 0}
+.bars .b{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.bars .b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--plum)}
+.bars .b i.e{background:var(--warn);opacity:.75;top:auto;height:5px}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--warn)}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(30,10,30,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .box{background:var(--card);border-radius:20px;padding:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.email{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);font-size:15px}
+.email .hd{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3a1235;color:#fff;padding:12px 20px;border-radius:14px;z-index:30;max-width:92vw;font-size:15px}
+.login{max-width:440px;margin:40px auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.kv{grid-template-columns:minmax(0,1fr)}}
+.stmt{background:#fff;color:#2e1a2c;border:1px solid var(--line);border-radius:14px;padding:24px;font-size:14px}
+.stmt h2{font-size:24px;margin:0}.stmt table{font-size:14px}.stmt td,.stmt th{padding:6px 8px}.stmt .tot td{font-weight:600;border-top:2px solid #2e1a2c}
+.modal .box.wide{max-width:820px}
+@media print{html,body{background:#fff!important}body>*:not(#layer){display:none!important}#layer .modal{position:static;background:none;padding:0;display:block}#layer .box{max-height:none;overflow:visible;padding:0;box-shadow:none}#layer .noprint{display:none!important}.stmt{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="preview">Preview with sample data. Nothing is sent or stored online yet. <button id="reset" type="button">Reset sample data</button></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home" aria-label="Elite Academics Pro home"><img src="LOGO" alt="Elite Academics Pro"></a>
+<nav class="main" id="nav">
+<a href="#home" data-r="home">Home</a>
+<a href="#apply" data-r="apply">Apply</a>
+<a href="#bin" data-r="bin">BIN registration</a>
+<a href="#portal" data-r="portal">Client login</a>
+<a href="#admin" data-r="admin" class="cta">Parishka's panel</a>
+</nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap two">
+<div><b>Elite Academics Pro</b><br>Business licence applications, renewals and BIN registration for Harbour Island and Eleuthera.</div>
+<div>Phone: <a href="tel:+12425535108">+1 (242) 553-5108</a><br>Email: <a href="mailto:eliteacademics1@gmail.com">eliteacademics1@gmail.com</a></div>
+</div></footer>
+<div id="layer"></div>
+<script>
+{
+const KEY='eap-preview-v6';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const YEAR=new Date().getFullYear();
+const NEXT=YEAR+1;
+const seed=()=>({
+ settings:{fee:'',renewFee:'',vinFee:'',email:'eliteacademics1@gmail.com',food:true,
+  docsNew:['Valid photo ID (passport or driver\'s licence)','NIB good standing (compliance) letter','Business name registration or Certificate of Incorporation','Proof of business address (lease or utility bill)','Bank statements (last 3 months)','Business bank account details (bank letter)'],
+  docsRenew:['Year-end profit and loss statement','Bank statements for the year','NIB good standing (compliance) letter','Business bank account details (bank letter)','Previous business licence'],
+  docsVin:['Photo of your passport','Photo of your NIB card','Headshot against a white background (a simple selfie is fine)','Picture of your signature on a white sheet of paper']},
+ apps:[
+  {id:'A105',kind:'vin',date:'2026-12-11',names:['Pink Sands Golf Cart Rentals Ltd.'],owner:'Marcus Johnson',email:'marcus@example.com',phone:'242-555-0141',island:'Harbour Island',bin:{btype:'Limited company',lic:'BL-0101877',tin:'',nib:'12345678',addr:'Bay Street, Dunmore Town',rep:true},docs:['passport.jpg','nib-card.jpg','headshot.jpg','signature.jpg'],status:'pending'},
+  {id:'A104',date:'2026-12-10',names:['Pink Sands Golf Cart Rentals','Pink Sands Carts','Harbour Carts'],type:'Sole trader',activity:'Golf cart rentals for visitors',island:'Harbour Island',settlement:'Dunmore Town',owner:'Marcus Johnson',email:'marcus@example.com',phone:'242-555-0141',nib:'12345678',tin:'',staff:'3',docs:['passport.pdf','nib-letter.pdf','lease.pdf','bank-letter.pdf'],status:'pending'},
+  {id:'A103',date:'2026-12-08',names:['Eleuthera Clean Team','Island Sparkle Cleaning',''],type:'Partnership',activity:'Villa and home cleaning',island:'Eleuthera',settlement:'Governor\'s Harbour',owner:'Tanya Rolle',email:'tanya@example.com',phone:'242-555-0188',nib:'23456789',tin:'',staff:'5',docs:['id.jpg','nib.pdf'],status:'pending'},
+  {id:'A101',date:'2026-11-29',names:['Conch Corner Takeaway','',''],type:'Sole trader',activity:'Takeaway food stand',island:'Eleuthera',settlement:'Rock Sound',owner:'Derek Pinder',email:'derek@example.com',phone:'242-555-0102',nib:'',tin:'',staff:'2',docs:[],status:'declined',note:'Food business'}],
+ clients:[
+  {id:'C1',biz:'Briland Boat Tours',owner:'Shawn Cash',email:'shawn@example.com',phone:'242-555-0110',island:'Harbour Island',lic:'BL-0098812',stage:1,paid:false,method:'',docs:[{n:'Year-end profit and loss statement',f:'PL-2026.pdf',by:'Client',d:'2026-12-05'}],licence:null,assisted:false,vin:{status:1,number:'',paid:false}},
+  {id:'C2',biz:'Sunrise Villas Management',owner:'Gloria Albury',email:'gloria@example.com',phone:'242-555-0157',island:'Harbour Island',lic:'BL-0087331',stage:3,paid:true,method:'Bank transfer',docs:[{n:'Year-end profit and loss statement',f:'pl.pdf',by:'Parishka',d:'2026-11-20'},{n:'Bank statements for the year',f:'statements.pdf',by:'Parishka',d:'2026-11-20'},{n:'NIB good standing (compliance) letter',f:'nib.pdf',by:'Parishka',d:'2026-11-21'},{n:'Proof of payment',f:'Cash receipt #221',by:'Parishka',d:'2026-11-21'}],licence:{f:'Licence-'+NEXT+'-Sunrise.pdf',d:'2026-12-09'},assisted:true},
+  {id:'C3',biz:'Dunmore Hardware',owner:'Peter Sands',email:'peter@example.com',phone:'242-555-0133',island:'Harbour Island',lic:'BL-0076120',stage:0,paid:false,method:'',docs:[],licence:null,assisted:true},
+  {id:'C4',biz:'Glass Window Photography',owner:'Ana Cooper',email:'ana@example.com',phone:'242-555-0176',island:'Eleuthera',lic:'BL-0102244',stage:2,paid:true,method:'Bank transfer',docs:[{n:'Year-end profit and loss statement',f:'PL.pdf',by:'Client',d:'2026-12-02'},{n:'Bank statements for the year',f:'bank.pdf',by:'Client',d:'2026-12-02'},{n:'NIB good standing (compliance) letter',f:'nib.pdf',by:'Client',d:'2026-12-03'},{n:'Proof of payment',f:'transfer-receipt.png',by:'Client',d:'2026-12-03'}],licence:null,assisted:false}],
+ pl:[],
+ alerts:[
+  {id:1,at:'2026-12-11 9:42 AM',subj:'New BIN registration request: Pink Sands Golf Cart Rentals Ltd.',go:'A105',read:false},
+  {id:2,at:'2026-12-10 3:15 PM',subj:'New licence application: Pink Sands Golf Cart Rentals',go:'A104',read:false},
+  {id:3,at:'2026-12-05 11:08 AM',subj:'Briland Boat Tours uploaded: Year-end profit and loss statement',go:'C1',read:true}],
+ seq:105
+});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.settings)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const STAGES=['Waiting for documents','Documents received','Filed with Inland Revenue','Licence ready'];
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const DOCBTN='<span class="row" style="gap:6px;flex:none"><button class="sm alt" data-act="view">View</button><button class="sm alt" data-act="dl">Download</button><button class="sm alt" data-act="print">Print</button></span>';
+const BINST=['Gathering information','Submitted to One Tax Bahamas','BIN issued'];
+const owes=c=>!c.paid||(c.vin&&!c.vin.paid);
+const feeText=f=>f?'$'+esc(f):'Ask us';
+let ui={adminIn:false,clientId:null,aTab:'overview',sel:null,q:'',pf:'all',plYear:YEAR,plMonth:''};
+function alertP(subj,go){const d=new Date();S.alerts=S.alerts||[];S.alerts.unshift({id:Date.now(),at:today()+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),subj,go,read:false});save()}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3800)}
+function modal(html){$('#layer').innerHTML='<div class="modal" id="mod"><div class="box">'+html+'</div></div>'}
+function closeModal(){$('#layer').innerHTML=''}
+
+/* ---------- public home ---------- */
+function home(){const s=S.settings;return `
+<section class="hero"><div class="wrap">
+<div><h1>Your business licence, handled for you.</h1>
+<p class="lead">Parishka Dean prepares and files business licence applications and yearly renewals with Inland Revenue for businesses in Harbour Island and Eleuthera. You send your documents, she does the legwork.</p>
+<div class="row"><a class="btn" href="#apply">Apply for a new licence</a><a class="btn alt" href="#portal">Renew: client login</a><a class="btn alt" href="#bin">BIN registration</a></div>
+<div class="notice" style="background:var(--lav);color:var(--ink)"><b>New: One Tax Bahamas.</b> Every licensed business now needs a BIN, and licences can't be renewed without one. <a href="#bin">Let Parishka register yours</a>.</div>
+${s.food?'<div class="notice"><b>Please note:</b> we are not currently taking on food businesses (restaurants, takeaways, food stands, catering or food vendors).</div>':''}
+</div>
+<img class="logo-big" src="LOGO" alt="Elite Academics Pro logo with watercolour flowers">
+</div></section>
+<section class="band"><div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+${[['Apply online','Fill in the application with your business details, your three name choices and your documents.'],['Parishka reviews','She checks your application and lets you know by email if she can take you on.'],['Your client portal','Once approved, you get a link to your own portal to upload documents and proof of payment.'],['Licence delivered','When Inland Revenue issues your licence, it appears in your portal to download.']].map((x,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}
+</div></div></section>
+<section class="band lav"><div class="wrap two">
+<div class="card"><h3>New licence: what you'll need</h3><ul class="tick">${s.docsNew.map(d=>`<li>${esc(d)}</li>`).join('')}<li>Your first, second and third choice of business name</li></ul></div>
+<div class="card"><h3>Yearly renewal: what you'll need</h3><ul class="tick">${s.docsRenew.map(d=>`<li>${esc(d)}</li>`).join('')}<li>Proof of payment of the service fee</li></ul></div>
+<div class="card"><h3>BIN registration: what you'll need</h3><ul class="tick">${s.docsVin.map(d=>`<li>${esc(d)}</li>`).join('')}<li>Business licence number and NIB number</li><li>Photos from your phone are fine for all of these</li></ul><p style="margin:14px 0 0"><a class="btn alt" href="#bin">Apply for BIN registration</a></p></div>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>Fees and payment</h2><p>Payment is by <b>cash</b> or <b>online bank transfer</b>. Upload your receipt or transfer confirmation in your portal, or hand it to Parishka in person.</p></div>
+<div class="row" style="gap:22px">
+<div class="card" style="flex:1 1 200px"><div class="muted">New licence service</div><div class="fee">${feeText(s.fee)}</div></div>
+<div class="card" style="flex:1 1 200px"><div class="muted">Yearly renewal service</div><div class="fee">${feeText(s.renewFee)}</div></div>
+<div class="card" style="flex:1 1 200px"><div class="muted">BIN registration</div><div class="fee">${feeText(s.vinFee)}</div></div>
+</div></div></section>
+<section class="band plum"><div class="wrap">
+<h2>Other services</h2><p>Beyond licences, Elite Academics Pro can help your business with:</p>
+<div class="svc"><span class="main">Business licence applications and renewals</span><span class="main">BIN registration on One Tax Bahamas</span>${['Bookkeeping','Invoicing and billing','Payroll services','Budgeting services','Resume building','Document creation','Business consultations'].map(x=>`<span>${x}</span>`).join('')}</div>
+<p style="margin-top:22px">Call <b>+1 (242) 553-5108</b>, email <b>eliteacademics1@gmail.com</b>, or send a question below.</p>
+<form id="inqf" class="card" style="color:var(--ink);max-width:720px;margin-top:18px"><h3>Send Parishka a question</h3><div class="grid2">
+<div class="f"><label for="iq-n">Name *</label><input id="iq-n" name="n"></div><div class="f"><label for="iq-c">Email or phone *</label><input id="iq-c" name="c"></div></div>
+<div class="f"><label for="iq-s">About</label><select id="iq-s" name="s">${['Business licence','BIN registration','Bookkeeping','Invoicing and billing','Payroll','Budgeting','Resume building','Document creation','Business consultation','Something else'].map(o=>`<option>${o}</option>`).join('')}</select></div>
+<div class="f"><label for="iq-m">Message *</label><textarea id="iq-m" name="m"></textarea></div><button type="submit">Send question</button></form>
+</div></section>`}
+
+/* ---------- apply ---------- */
+let applyDone=null;
+function apply(){const s=S.settings;
+if(applyDone)return `<div class="page wrap"><div class="formcard"><h2>Thank you, ${esc(applyDone.owner)}.</h2><p>Your application <b>${esc(applyDone.id)}</b> for <b>${esc(applyDone.names[0])}</b> has been received. Parishka will review it and email you at <b>${esc(applyDone.email)}</b>. If approved, that email will include the link to your client portal.</p><p class="muted">On the live site, Parishka gets an email at ${esc(s.email)} for every new application.</p><div class="row"><a class="btn" href="#home">Back to home</a><button class="alt" data-act="again">Start another application</button></div></div></div>`;
+return `<div class="page wrap"><form class="formcard" id="appform" novalidate>
+<h1 style="font-size:clamp(28px,4vw,40px)">Apply for a new business licence</h1>
+<p class="muted">Takes about 10 minutes. Have your documents ready as photos or PDFs. Parishka will review your application before taking you on.</p>
+<fieldset><legend>First, one question</legend>
+<label>Does your business sell or prepare food or drinks?</label>
+<div class="choice"><label><input type="radio" name="food" value="no" checked> No</label><label><input type="radio" name="food" value="yes"> Yes</label></div>
+<div id="foodstop" hidden style="margin-top:14px"><div class="stop"><h3>Sorry, we can't help with food businesses right now.</h3><p style="margin:0">Elite Academics Pro is not currently taking on restaurants, takeaways, food stands, catering or food vendors. You can apply directly with Inland Revenue.</p></div></div>
+</fieldset>
+<div id="rest">
+<fieldset><legend>Business name choices</legend>
+<p class="muted" style="margin-top:-8px">Inland Revenue and the Registrar need three name choices in case your first is taken.</p>
+<div class="f"><label for="n1">First choice *</label><input id="n1" name="n1" required></div>
+<div class="grid2"><div class="f"><label for="n2">Second choice *</label><input id="n2" name="n2" required></div>
+<div class="f"><label for="n3">Third choice *</label><input id="n3" name="n3" required></div></div>
+</fieldset>
+<fieldset><legend>About the business</legend>
+<div class="f"><label>Type of business *</label><div class="choice">${['Sole trader','Partnership','Company'].map((x,i)=>`<label><input type="radio" name="type" value="${x}" ${i?'':'checked'}> ${x}</label>`).join('')}</div></div>
+<div class="f"><label for="activity">What does the business do? *</label><textarea id="activity" name="activity" required placeholder="For example: golf cart rentals for visitors"></textarea></div>
+<div class="grid2">
+<div class="f"><label for="island">Island *</label><select id="island" name="island"><option>Harbour Island</option><option>Eleuthera</option><option>Other</option></select></div>
+<div class="f"><label for="settlement">Settlement *</label><input id="settlement" name="settlement" required placeholder="For example: Dunmore Town"></div>
+<div class="f"><label for="addr">Business street address</label><input id="addr" name="addr"></div>
+<div class="f"><label for="start">Start date</label><input id="start" name="start" type="date"></div>
+<div class="f"><label for="staff">Number of employees</label><input id="staff" name="staff" inputmode="numeric"></div>
+<div class="f"><label for="turnover">Expected yearly sales (estimate)</label><input id="turnover" name="turnover" inputmode="decimal" placeholder="$"></div>
+</div></fieldset>
+<fieldset><legend>Owner details</legend>
+<div class="grid2">
+<div class="f"><label for="owner">Full name *</label><input id="owner" name="owner" required></div>
+<div class="f"><label for="email">Email *</label><input id="email" name="email" type="email" required></div>
+<div class="f"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" required></div>
+<div class="f"><label for="nib">NIB number</label><input id="nib" name="nib"></div>
+<div class="f"><label for="tin">TIN (if you have one)</label><input id="tin" name="tin"></div>
+</div></fieldset>
+<fieldset><legend>Documents</legend>
+<p class="muted" style="margin-top:-8px">Photos from your phone are fine. If you don't have something yet, you can add it later in your portal.</p>
+${s.docsNew.map((d,i)=>`<div class="up"><span class="nm">${esc(d)}</span><input type="file" name="doc${i}" accept="image/*,.pdf"></div>`).join('')}
+</fieldset>
+<div class="notice" style="background:var(--lav);color:var(--ink)">Your business will also need a BIN on One Tax Bahamas. That is a separate request: <a href="#bin">BIN registration</a>.</div>
+<fieldset><legend>Declaration</legend>
+<label class="choice" style="font-weight:300"><span style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="decl" style="width:22px;min-height:22px;margin-top:3px"> I confirm the information is true and I allow Elite Academics Pro to file on my behalf with Inland Revenue.</span></label>
+</fieldset>
+<p id="err" class="notice" hidden></p>
+<button type="submit">Send application</button>
+</div></form></div>`}
+
+/* ---------- BIN registration application ---------- */
+let vinDone=null;
+const BTYPES=['Sole proprietor','Partnership','Limited company','Non-profit','Other'];
+function vin(){const s=S.settings;
+if(vinDone)return `<div class="page wrap"><div class="formcard"><h2>Thank you, ${esc(vinDone.owner)}.</h2><p>Your BIN registration request <b>${esc(vinDone.id)}</b> for <b>${esc(vinDone.names[0])}</b> has been received. Parishka will review it and email you at <b>${esc(vinDone.email)}</b>.</p><div class="row"><a class="btn" href="#home">Back to home</a><button class="alt" data-act="vagain">Register another business</button></div></div></div>`;
+return `<div class="page wrap"><form class="formcard" id="vinform" novalidate>
+<h1 style="font-size:clamp(28px,4vw,40px)">BIN registration</h1>
+<p>The Department of Inland Revenue now uses <b>One Tax Bahamas</b>. Every business needs a <b>BIN</b> (Bahamas Identification Number), and <b>licences can't be renewed without one</b>. It's a separate application from your licence renewal. Parishka can do it for you, so you're in the system in time for renewals.</p>
+<p class="muted">Each business needs its own BIN, so fill in one form per business. Service fee: <b>${s.vinFee?'$'+esc(s.vinFee):'Parishka will confirm the amount'}</b>, paid by cash or bank transfer. Existing clients: use the same email as your portal.</p>
+<fieldset><legend>The business</legend><div class="grid2">
+<div class="f"><label for="blegal">Business legal name *</label><input id="blegal" name="legal"></div>
+<div class="f"><label for="btype">Type of business</label><select id="btype" name="btype">${BTYPES.map(o=>`<option>${o}</option>`).join('')}</select></div>
+<div class="f"><label for="blic">Business licence number</label><input id="blic" name="lic"></div>
+<div class="f"><label for="btin">Old TIN (if you have one)</label><input id="btin" name="tin"></div>
+<div class="f"><label for="baddr">Business address</label><input id="baddr" name="addr"></div>
+<div class="f"><label for="visland">Island</label><select id="visland" name="island"><option>Harbour Island</option><option>Eleuthera</option><option>Other</option></select></div>
+</div></fieldset>
+<fieldset><legend>Owner</legend><div class="grid2">
+<div class="f"><label for="vowner">Full name *</label><input id="vowner" name="owner"></div>
+<div class="f"><label for="bnib">NIB number</label><input id="bnib" name="nib"></div>
+<div class="f"><label for="vemail">Email *</label><input id="vemail" name="email" type="email"></div>
+<div class="f"><label for="vphone">Phone *</label><input id="vphone" name="phone" type="tel"></div>
+</div></fieldset>
+<fieldset><legend>Documents</legend>
+${s.docsVin.map((d,i)=>`<div class="up"><span class="nm">${esc(d)}</span><input type="file" name="vd${i}" accept="image/*,.pdf"></div>`).join('')}</fieldset>
+<fieldset><legend>Declaration</legend><label class="choice" style="font-weight:300"><span style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="vdecl" style="width:22px;min-height:22px;margin-top:3px"> I confirm this information is true and I authorise Elite Academics Pro to register my business on One Tax Bahamas and act as my tax representative.</span></label></fieldset>
+<p id="verr" class="notice" hidden></p><button type="submit">Send BIN registration request</button></form></div>`}
+
+/* ---------- client portal ---------- */
+function portal(){
+const c=S.clients.find(x=>x.id===ui.clientId);
+if(!c)return `<div class="page wrap"><div class="formcard login">
+<h2>Client login</h2><p class="muted">For approved clients. Your login link comes in your approval email.</p>
+<div class="f"><label for="le">Email</label><input id="le" type="email" autocomplete="username"></div>
+<div class="f"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
+<button data-act="clogin" style="width:100%">Log in</button>
+<p class="muted" style="margin-top:18px">Preview: try a sample client.</p>
+<div class="row">${S.clients.slice(0,4).map(x=>`<button class="sm alt" data-act="as" data-id="${x.id}">${esc(x.biz)}</button>`).join('')}</div>
+</div></div>`;
+const need=S.settings.docsRenew;const has=n=>c.docs.find(d=>d.n===n);const pay=has('Proof of payment');
+return `<div class="page wrap">
+<div class="row" style="justify-content:space-between"><div><div class="muted">Welcome back, ${esc(c.owner)}</div><h1 style="font-size:clamp(28px,4vw,40px)">${esc(c.biz)}</h1></div><button class="alt sm" data-act="clogout">Log out</button></div>
+<div class="card" style="margin:14px 0 20px"><h3>${NEXT} licence renewal</h3>
+<div class="track">${STAGES.map((x,i)=>`<div class="${i<=c.stage?'done':''}">${x}</div>`).join('')}</div>
+${c.licence?`<div class="row" style="background:var(--okbg);border-radius:14px;padding:14px 16px"><div style="flex:1 1 200px"><b class="pos">Your new licence is ready.</b><br><span class="muted">${esc(c.licence.f)}, added ${esc(c.licence.d)}</span></div><button data-act="dl">Download licence</button></div>`:`<p class="muted" style="margin:0">Your licence will appear here to download as soon as Inland Revenue issues it.</p>`}
+</div>
+<div class="two">
+<div class="card"><h3>Your documents</h3><p class="muted">Upload each one below. Photos or PDFs are fine.</p>
+<ul class="docs">${need.map((n,i)=>{const d=has(n);return `<li><span class="nm">${esc(n)}</span>${d?`<span class="badge ok">Received ${esc(d.d)}</span>`:`<label class="btn alt sm" style="padding:6px 14px;min-height:36px;margin:0">Upload<input type="file" hidden data-up="${i}" accept="image/*,.pdf"></label>`}</li>`}).join('')}</ul></div>
+<div class="card"><h3>Payment</h3>
+<p>Renewal service fee: <b>${S.settings.renewFee?'$'+esc(S.settings.renewFee):'Parishka will confirm the amount'}</b></p>
+${c.vin&&c.vin.number?`<p>Your BIN: <b>${esc(c.vin.number)}</b></p>`:''}${c.vin?`<p>BIN registration: <b>${S.settings.vinFee?'$'+esc(S.settings.vinFee):'Parishka will confirm'}</b> ${c.vin.paid?'<span class="badge ok">Paid</span>':'<span class="badge no">Not paid yet</span>'}</p>`:''}
+<p>Licence fee status: ${c.paid?'<span class="badge ok">Paid</span>':pay?'<span class="badge">Proof sent, waiting for Parishka to confirm</span>':'<span class="badge no">Not paid yet</span>'}</p>
+${c.paid||pay?'':`<p class="muted">We accept cash or online bank transfer only. After paying, upload your receipt or transfer confirmation.</p>
+<div class="f"><label for="pm">How did you pay?</label><select id="pm"><option>Bank transfer</option><option>Cash</option></select></div>
+<label class="btn" style="margin:0">Upload proof of payment<input type="file" hidden id="payfile" accept="image/*,.pdf"></label>`}
+</div></div></div>`}
+
+/* ---------- admin ---------- */
+const TABS=[['overview','Overview'],['alerts','Email alerts'],['apps','Applications'],['clients','Clients'],['pl','My yearly P&L'],['settings','Fees and settings']];
+function admin(){
+if(!ui.adminIn)return `<div class="page wrap"><div class="formcard login"><h2>Parishka's panel</h2><p class="muted">Only Parishka can sign in here.</p>
+<div class="f"><label for="ae">Email</label><input id="ae" type="email" value="eliteacademics1@gmail.com"></div>
+<div class="f"><label for="ap">Password</label><input id="ap" type="password" value="preview"></div>
+<button data-act="alogin" style="width:100%">Log in</button></div></div>`;
+const pend=S.apps.filter(a=>a.status==='pending').length;
+return `<div class="wrap shell"><div class="side">${TABS.map(t=>`<button class="${ui.aTab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}${t[0]==='apps'&&pend?` <span class="badge pl">${pend}</span>`:''}${t[0]==='alerts'&&unread()?` <span class="badge pl">${unread()}</span>`:''}</button>`).join('')}<button class="ghost" data-act="alogout">Log out</button></div>
+<div>${({overview:aOverview,alerts:aAlerts,apps:aApps,clients:aClients,pl:aPL,settings:aSettings})[ui.aTab]()}</div></div>`}
+const unread=()=>(S.alerts||[]).filter(a=>!a.read).length;
+function aAlerts(){const L=S.alerts||[];return `<div class="row" style="justify-content:space-between"><h2>Email alerts</h2>${unread()?'<button class="alt sm" data-act="readall">Mark all as read</button>':''}</div>
+<p class="muted">Every new application, BIN request, inquiry, client upload and proof of payment sends an email to <b>${esc(S.settings.email)}</b>. This is the log of what was sent. Click one to open it.</p>
+<div class="card" style="padding:8px 18px"><ul class="docs">${L.map(a=>`<li><span class="nm">${a.read?'':'<span class="badge pl">New</span> '}${esc(a.subj)}<br><span class="muted">${esc(a.at)} · emailed to ${esc(S.settings.email)}</span></span>${a.go?`<button class="sm alt" data-act="openalert" data-id="${a.id}">Open</button>`:a.read?'':`<button class="sm alt" data-act="readone" data-id="${a.id}">Mark read</button>`}</li>`).join('')||'<li class="muted">No alerts yet.</li>'}</ul></div>`}
+function aOverview(){const c=S.clients;const unpaid=c.filter(owes);
+return `<h2>Good day, Parishka</h2>${unread()?`<div class="notice" style="background:var(--lav);color:var(--ink)"><b>${unread()} new email alert${unread()>1?'s':''}.</b> <button class="ghost sm" data-tab="alerts">See them</button></div>`:''}
+<div class="tiles">
+<button class="tile" data-tab="apps"><div class="v">${S.apps.filter(a=>a.status==='pending').length}</div><div class="l">Applications to review</div></button>
+<button class="tile" data-tab="clients"><div class="v">${c.length}</div><div class="l">Clients</div></button>
+<button class="tile" data-tab="clients" data-pf="unpaid"><div class="v">${unpaid.length}</div><div class="l">Haven't paid</div></button>
+<button class="tile" data-tab="clients" data-pf="nobin"><div class="v">${c.filter(x=>!x.vin||x.vin.status<2).length}</div><div class="l">Still need a BIN</div></button>
+<button class="tile" data-tab="clients" data-pf="waiting"><div class="v">${c.filter(x=>x.stage===0).length}</div><div class="l">Still owe documents</div></button>
+</div>
+<div class="card"><h3>${NEXT} renewals at a glance</h3>
+${STAGES.map((s,i)=>{const n=c.filter(x=>x.stage===i).length;return `<div class="bars"><div class="r" style="grid-template-columns:minmax(0,190px) minmax(0,1fr) 30px"><span>${s}</span><div class="b"><i style="width:${c.length?n/c.length*100:0}%"></i></div><b>${n}</b></div></div>`}).join('')}
+</div>`}
+function aApps(){const a=S.apps;
+if(ui.sel&&ui.sel[0]==='A'){const x=a.find(v=>v.id===ui.sel);if(x)return appDetail(x)}
+return `<h2>Applications</h2><div class="scroll"><table class="stack"><thead><tr><th>Received</th><th>Type</th><th>Business</th><th>Owner</th><th>Island</th><th>Status</th></tr></thead><tbody>
+${a.map(x=>`<tr class="click" data-sel="${x.id}"><td>${esc(x.date)}</td><td>${x.kind==='vin'?'<span class="badge">BIN registration</span>':'<span class="badge">New licence</span>'}</td><td><b>${esc(x.names[0])}</b></td><td>${esc(x.owner)}</td><td>${esc(x.island)}</td><td>${badgeApp(x.status)}</td></tr>`).join('')}
+</tbody></table></div>`}
+const badgeApp=s=>s==='pending'?'<span class="badge pl">To review</span>':s==='approved'?'<span class="badge ok">Approved</span>':'<span class="badge no">Declined</span>';
+function appDetail(x){if(x.kind==='vin')return vinDetail(x);return `<button class="ghost" data-sel="">Back to applications</button>
+<div class="row" style="justify-content:space-between;margin:6px 0 12px"><h2 style="margin:0">${esc(x.names[0])}</h2>${badgeApp(x.status)}</div>
+<div class="two"><div class="card"><dl class="kv">
+<dt>Name choices</dt><dd>1. ${esc(x.names[0])}<br>2. ${esc(x.names[1]||'')}<br>3. ${esc(x.names[2]||'')}</dd>
+<dt>Type</dt><dd>${esc(x.type)}</dd><dt>Does</dt><dd>${esc(x.activity)}</dd>
+<dt>Location</dt><dd>${esc(x.settlement)}, ${esc(x.island)}</dd><dt>Employees</dt><dd>${esc(x.staff||'')}</dd>
+<dt>Owner</dt><dd>${esc(x.owner)}</dd><dt>Email</dt><dd>${esc(x.email)}</dd><dt>Phone</dt><dd>${esc(x.phone)}</dd><dt>NIB</dt><dd>${esc(x.nib||'Not given')}</dd>
+</dl></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Documents sent</h3>${x.docs.length?'<button class="sm" data-act="dlall">Download all</button>':''}</div>${x.docs.length?`<ul class="docs">${x.docs.map(d=>`<li><span class="nm">${esc(d)}</span>${DOCBTN}</li>`).join('')}</ul>`:'<p class="muted">No documents uploaded.</p>'}
+${x.status==='pending'?`<div class="row" style="margin-top:18px"><button data-act="approve" data-id="${x.id}">Approve and send portal link</button><button class="alt" data-act="decline" data-id="${x.id}">Decline</button></div>`:x.note?`<p class="muted">Note: ${esc(x.note)}</p>`:''}
+</div></div>`}
+function vinDetail(x){const cl=S.clients.find(c=>c.email&&c.email.toLowerCase()===x.email.toLowerCase());return `<button class="ghost" data-sel="">Back to applications</button>
+<div class="row" style="justify-content:space-between;margin:6px 0 12px"><h2 style="margin:0">BIN registration: ${esc(x.names[0])}</h2>${badgeApp(x.status)}</div>
+<div class="two"><div class="card"><dl class="kv"><dt>Owner</dt><dd>${esc(x.owner)}</dd><dt>Email</dt><dd>${esc(x.email)}</dd><dt>Phone</dt><dd>${esc(x.phone)}</dd><dt>Island</dt><dd>${esc(x.island)}</dd><dt>Existing client</dt><dd>${cl?esc(cl.biz):'No, a new client record will be made'}</dd></dl>
+<h3 style="margin-top:18px">Business</h3><dl class="kv"><dt>Legal name</dt><dd>${esc(x.names[0])}</dd><dt>Type</dt><dd>${esc(x.bin.btype)}</dd><dt>Licence no.</dt><dd>${esc(x.bin.lic||'Not given')}</dd><dt>Old TIN</dt><dd>${esc(x.bin.tin||'Not given')}</dd><dt>NIB</dt><dd>${esc(x.bin.nib||'Not given')}</dd><dt>Address</dt><dd>${esc(x.bin.addr||'')}</dd><dt>Tax representative</dt><dd>${x.bin.rep?'Authorised Parishka':'No'}</dd></dl></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Documents sent</h3>${x.docs.length?'<button class="sm" data-act="dlall">Download all</button>':''}</div>${x.docs.length?`<ul class="docs">${x.docs.map(d=>`<li><span class="nm">${esc(d)}</span>${DOCBTN}</li>`).join('')}</ul>`:'<p class="muted">No documents uploaded.</p>'}
+${x.status==='pending'?`<div class="row" style="margin-top:18px"><button data-act="approve" data-id="${x.id}">Approve</button><button class="alt" data-act="decline" data-id="${x.id}">Decline</button></div>`:x.note?`<p class="muted">Note: ${esc(x.note)}</p>`:''}</div></div>`}
+function aClients(){
+if(ui.sel&&ui.sel[0]==='C'){const c=S.clients.find(v=>v.id===ui.sel);if(c)return clientDetail(c)}
+const q=ui.q.toLowerCase();
+const list=S.clients.filter(c=>(!q||(c.biz+' '+c.owner).toLowerCase().includes(q))&&(ui.pf==='all'||(ui.pf==='unpaid'&&owes(c))||(ui.pf==='paid'&&c.paid)||(ui.pf==='waiting'&&c.stage===0)||(ui.pf==='nobin'&&(!c.vin||c.vin.status<2))));
+return `<div class="row" style="justify-content:space-between"><h2>Clients</h2><button data-act="newclient">Add a client by hand</button></div>
+<div class="toolbar"><input id="q" placeholder="Search by business or owner" value="${esc(ui.q)}"><select id="pf">${[['all','Everyone'],['unpaid','Not paid'],['paid','Paid'],['waiting','Still owe documents'],['nobin','Still need a BIN']].map(o=>`<option value="${o[0]}" ${ui.pf===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Business</th><th>Owner</th><th>${NEXT} renewal</th><th>Payment</th><th>BIN</th><th>Licence</th></tr></thead><tbody>
+${list.map(c=>`<tr class="click" data-sel="${c.id}"><td><b>${esc(c.biz)}</b>${c.assisted?' <span class="badge">Parishka handles</span>':''}</td><td>${esc(c.owner)}</td><td>${STAGES[c.stage]}</td><td>${c.paid?'<span class="badge ok">Paid</span>':'<span class="badge no">Not paid</span>'}${c.vin?' '+(c.vin.paid?'<span class="badge ok">BIN fee paid</span>':'<span class="badge no">BIN fee not paid</span>'):''}</td><td>${c.vin?(c.vin.number?esc(c.vin.number):BINST[c.vin.status]):'<span class="muted">Not started</span>'}</td><td>${c.licence?'<span class="badge ok">Uploaded</span>':'<span class="muted">Not yet</span>'}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No clients match.</td></tr>'}
+</tbody></table></div>`}
+function clientDetail(c){const need=S.settings.docsRenew.concat(['Proof of payment']);
+return `<button class="ghost" data-sel="">Back to clients</button>
+<div class="row" style="justify-content:space-between;margin:6px 0 12px"><h2 style="margin:0">${esc(c.biz)}</h2><button class="alt sm" data-act="edit" data-id="${c.id}">Edit details</button></div>
+<div class="two">
+<div class="card"><dl class="kv"><dt>Owner</dt><dd>${esc(c.owner)}</dd><dt>Email</dt><dd>${esc(c.email||'None (Parishka handles)')}</dd><dt>Phone</dt><dd>${esc(c.phone)}</dd><dt>Island</dt><dd>${esc(c.island)}</dd><dt>Licence no.</dt><dd>${esc(c.lic||'')}</dd></dl>
+<div class="f" style="margin-top:16px"><label for="stage">${NEXT} renewal progress</label><select id="stage" data-id="${c.id}">${STAGES.map((s,i)=>`<option value="${i}" ${c.stage===i?'selected':''}>${s}</option>`).join('')}</select></div>
+<div class="f"><label>Payment</label><div class="row"><button class="sm ${c.paid?'':'alt'}" data-act="paid" data-id="${c.id}" data-v="1">Paid</button><button class="sm ${c.paid?'alt':''}" data-act="paid" data-id="${c.id}" data-v="0">Not paid</button>
+<select id="method" data-id="${c.id}" style="width:auto;flex:1 1 140px"><option value="">Method</option>${['Cash','Bank transfer'].map(m=>`<option ${c.method===m?'selected':''}>${m}</option>`).join('')}</select></div></div>
+<div class="f" style="border-top:1px solid var(--line);padding-top:14px"><label>BIN registration (One Tax Bahamas) ${S.settings.vinFee?'· fee $'+esc(S.settings.vinFee):''}</label>
+${c.vin?`<div class="grid2"><div class="f"><select id="binst" data-id="${c.id}" aria-label="BIN status">${BINST.map((x,i)=>`<option value="${i}" ${c.vin.status===i?'selected':''}>${x}</option>`).join('')}</select></div><div class="f"><input id="binno" data-id="${c.id}" placeholder="BIN number" aria-label="BIN number" value="${esc(c.vin.number||'')}"></div></div><div class="row"><button class="sm ${c.vin.paid?'':'alt'}" data-act="vinpaid" data-id="${c.id}" data-v="1">Fee paid</button><button class="sm ${c.vin.paid?'alt':''}" data-act="vinpaid" data-id="${c.id}" data-v="0">Not paid</button><button class="sm ghost" data-act="vinoff" data-id="${c.id}">Remove</button></div>`:`<p class="muted" style="margin:0 0 8px">Not started. Every licence holder needs a BIN.</p><button class="sm alt" data-act="vinon" data-id="${c.id}">Start BIN registration for this client</button>`}</div>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Documents</h3>${c.docs.length?'<button class="sm" data-act="dlall">Download all</button>':''}</div><p class="muted">Upload on the client's behalf any time. Download or print any document.</p>
+<ul class="docs">${need.map((n,i)=>{const d=c.docs.find(x=>x.n===n);return `<li><span class="nm">${esc(n)}${d?`<br><span class="muted">${esc(d.f)}, from ${esc(d.by)}, ${esc(d.d)}</span>`:''}</span>${d?DOCBTN:`<label class="btn alt sm" style="padding:6px 14px;min-height:36px;margin:0">Upload<input type="file" hidden data-aup="${i}" data-id="${c.id}"></label>`}</li>`}).join('')}</ul>
+<h3 style="margin-top:22px">New licence</h3>
+${c.licence?`<p><span class="badge ok">Uploaded ${esc(c.licence.d)}</span> ${esc(c.licence.f)}</p><div class="row" style="margin-bottom:10px">${DOCBTN}</div>`:''}
+<label class="btn" style="margin:0">${c.licence?'Replace licence':'Upload licence for client'}<input type="file" hidden data-lic="${c.id}" accept="image/*,.pdf"></label>
+<p class="muted">The client gets an email that their licence is ready to download.</p>
+</div></div>`}
+function clientForm(c){c=c||{};return `<h2>${c.id?'Edit client':'Add a client by hand'}</h2>
+<form id="cform" data-id="${esc(c.id||'')}">
+${[['biz','Business name *'],['owner','Owner name *'],['phone','Phone'],['email','Email (leave blank if they won\'t use the portal)'],['lic','Current licence number']].map(f=>`<div class="f"><label for="cf-${f[0]}">${f[1]}</label><input id="cf-${f[0]}" name="${f[0]}" value="${esc(c[f[0]]||'')}"></div>`).join('')}
+<div class="f"><label for="cf-island">Island</label><select id="cf-island" name="island">${['Harbour Island','Eleuthera','Other'].map(o=>`<option ${c.island===o?'selected':''}>${o}</option>`).join('')}</select></div>
+<div class="row"><button type="submit">Save</button><button type="button" class="alt" data-act="close">Cancel</button></div></form>`}
+function aPL(){const y=ui.plYear;const rows=S.pl.filter(r=>r.d.startsWith(y)).sort((a,b)=>a.d<b.d?1:-1);
+const inc=rows.filter(r=>r.t==='in').reduce((s,r)=>s+ +r.a,0),out=rows.filter(r=>r.t==='out').reduce((s,r)=>s+ +r.a,0);
+const mon=[...Array(12)].map((_,m)=>{const p=y+'-'+String(m+1).padStart(2,'0');const rr=rows.filter(r=>r.d.startsWith(p));return[rr.filter(r=>r.t==='in').reduce((s,r)=>s+ +r.a,0),rr.filter(r=>r.t==='out').reduce((s,r)=>s+ +r.a,0)]});
+const mx=Math.max(1,...mon.flat());const years=[...new Set(S.pl.map(r=>+r.d.slice(0,4)).concat([YEAR]))].sort().reverse();
+return `<div class="row" style="justify-content:space-between"><h2>My ${y} profit and loss</h2><div class="row"><select id="ply" style="width:auto">${years.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select><button data-act="plprint">Print or save as PDF</button></div></div>
+<div class="tiles"><div class="tile"><div class="v pos">${money(inc)}</div><div class="l">Money in</div></div><div class="tile"><div class="v neg">${money(out)}</div><div class="l">Money out</div></div><div class="tile"><div class="v">${money(inc-out)}</div><div class="l">${inc-out>=0?'Profit':'Loss'}</div></div></div>
+<div class="two"><div class="card"><h3>Add an entry</h3><form id="plf">
+<div class="choice f"><label><input type="radio" name="t" value="in" checked> Money in</label><label><input type="radio" name="t" value="out"> Money out</label></div>
+<div class="grid2"><div class="f"><label for="pld">Date</label><input id="pld" name="d" type="date" value="${today()}"></div><div class="f"><label for="pla">Amount</label><input id="pla" name="a" inputmode="decimal" placeholder="$"></div></div>
+<div class="f"><label for="plc">Category</label><select id="plc" name="c">${['Application fees','Renewal fees','BIN registration fees','Bookkeeping','Other services','Phone and internet','Travel','Office supplies','Government fees','Other'].map(o=>`<option>${o}</option>`).join('')}</select></div>
+<div class="f"><label for="pldesc">Note</label><input id="pldesc" name="desc"></div><button type="submit">Add</button></form></div>
+<div class="card"><h3>Month by month</h3><div class="bars">${mon.map((m,i)=>`<div class="r"><span>${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i]}</span><div class="b"><i style="width:${m[0]/mx*100}%"></i><i class="e" style="width:${m[1]/mx*100}%"></i></div><span class="money">${money(m[0]-m[1])}</span></div>`).join('')}</div><p class="muted">Purple is money in, orange is money out.</p></div></div>
+<div class="card" style="margin-top:20px"><h3>Entries</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody>
+${rows.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.c)}</td><td>${esc(r.desc)}</td><td class="money ${r.t==='in'?'pos':'neg'}">${r.t==='in'?'+':'−'}${money(r.a)}</td><td><button class="ghost sm" data-act="delpl" data-id="${r.id}">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nothing yet for this year.</td></tr>'}
+</tbody></table></div></div>`}
+function aSettings(){const s=S.settings;return `<h2>Fees and settings</h2><form id="setf" class="two">
+<div class="card"><h3>Service fees</h3><p class="muted">Shown on the public site and in client portals. Leave blank to show "Ask us".</p>
+<div class="f"><label for="fee">New licence fee ($)</label><input id="fee" name="fee" inputmode="decimal" value="${esc(s.fee)}"></div>
+<div class="f"><label for="renewFee">Yearly renewal fee ($)</label><input id="renewFee" name="renewFee" inputmode="decimal" value="${esc(s.renewFee)}"></div>
+<div class="f"><label for="vinFee">BIN registration fee ($)</label><input id="vinFee" name="vinFee" inputmode="decimal" value="${esc(s.vinFee)}"></div>
+<div class="f"><label for="semail">Send notifications to</label><input id="semail" name="email" type="email" value="${esc(s.email)}"></div>
+<label class="choice" style="font-weight:300"><span style="display:flex;gap:10px"><input type="checkbox" name="food" ${s.food?'checked':''} style="width:22px;min-height:22px"> Show "not taking food businesses" notice and turn food businesses away on the form</span></label></div>
+<div class="card"><h3>Documents clients must send</h3><p class="muted">One per line. Change these whenever Inland Revenue changes its list.</p>
+<div class="f"><label for="dn">New licence</label><textarea id="dn" name="docsNew" rows="6">${esc(s.docsNew.join('\n'))}</textarea></div>
+<div class="f"><label for="dr">Yearly renewal</label><textarea id="dr" name="docsRenew" rows="5">${esc(s.docsRenew.join('\n'))}</textarea></div>
+<div class="f"><label for="dv">BIN registration</label><textarea id="dv" name="docsVin" rows="4">${esc(s.docsVin.join('\n'))}</textarea></div></div>
+<div><button type="submit">Save settings</button></div></form>`}
+
+/* ---------- printable P&L statement ---------- */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function statement(y,m){const pre=m?y+'-'+m:String(y);const rows=S.pl.filter(r=>r.d.startsWith(pre)).sort((a,b)=>a.d<b.d?-1:1);
+const by=t=>{const o={};rows.filter(r=>r.t===t).forEach(r=>o[r.c]=(o[r.c]||0)+ +r.a);return Object.entries(o)};
+const inc=by('in'),out=by('out'),ti=inc.reduce((s,x)=>s+x[1],0),to=out.reduce((s,x)=>s+x[1],0);
+const period=m?MONTHS[+m-1]+' '+y:'January to December '+y;
+const sec=(t,arr,tot)=>`<tr><th colspan="2" style="padding-top:16px">${t}</th></tr>${arr.map(x=>`<tr><td>${esc(x[0])}</td><td class="money" style="text-align:right">${money(x[1])}</td></tr>`).join('')||'<tr><td colspan="2" class="muted">None</td></tr>'}<tr class="tot"><td>Total ${t.toLowerCase()}</td><td class="money" style="text-align:right">${money(tot)}</td></tr>`;
+return `<div class="stmt"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Profit and loss statement</h2><div>Elite Academics Pro, Parishka Dean</div><div>${period}</div></div><div style="text-align:right;font-size:13px">Harbour Island, Eleuthera<br>+1 (242) 553-5108<br>eliteacademics1@gmail.com</div></div>
+<table style="margin-top:14px">${sec('Income',inc,ti)}${sec('Expenses',out,to)}<tr class="tot"><td style="font-size:16px">Net ${ti-to>=0?'profit':'loss'}</td><td class="money" style="text-align:right;font-size:16px">${money(ti-to)}</td></tr></table>
+<h3 style="margin-top:22px;font-size:16px">All entries</h3><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th style="text-align:right">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.c)}</td><td>${esc(r.desc)}</td><td class="money" style="text-align:right">${r.t==='in'?'':'−'}${money(r.a)}</td></tr>`).join('')||'<tr><td colspan="4">No entries</td></tr>'}</tbody></table>
+<p style="font-size:12px;margin-top:18px">Prepared ${today()}</p></div>`}
+function plPrintModal(){const y=ui.plYear,m=ui.plMonth;modal(`<div class="noprint row" style="justify-content:space-between;margin-bottom:14px"><h3 style="margin:0">Print or save</h3><select id="plm" style="width:auto"><option value="">Whole year ${y}</option>${MONTHS.map((n,i)=>`<option value="${String(i+1).padStart(2,'0')}" ${m===String(i+1).padStart(2,'0')?'selected':''}>${n} ${y}</option>`).join('')}</select></div>
+<div id="stmtbox">${statement(y,m)}</div>
+<div class="noprint row" style="margin-top:16px"><button data-act="doprint">Print</button><button class="alt" data-act="dostmt" id="dlstmt" hidden>Download to print or save as PDF</button><button class="alt" data-act="close">Close</button></div>
+<p class="noprint muted" id="prnote">To save as a PDF, press Print and choose "Save as PDF" as the printer.</p>`);$('#layer .box').classList.add('wide');
+capUse('downloads').then(d=>{const b=$('#dlstmt');if(d&&b)b.hidden=false})}
+const capUse=n=>Promise.resolve(null);
+function stmtFile(){const y=ui.plYear,m=ui.plMonth;return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Elite Academics Pro P&L '+(m?MONTHS[+m-1]+' ':'')+y+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#2e1a2c;max-width:760px;margin:30px auto;padding:0 20px}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;border-bottom:1px solid #e7d6d6}.tot td{font-weight:bold;border-top:2px solid #2e1a2c}.row{display:flex;justify-content:space-between;gap:12px}.muted{color:#777}</style></head><body>'+statement(y,m)+'<script>window.onload=()=>window.print()<\/script></body></html>'}
+
+/* ---------- router ---------- */
+function route(){const r=(location.hash||'#home').slice(1);const V={home,apply,bin:vin,portal,admin};const v=V[r]?r:'home';
+app.innerHTML=V[v]();
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v&&v!=='admin'));
+const f=$('#appform');if(f){f.food.forEach(rb=>rb.addEventListener('change',()=>{const y=f.food.value==='yes'&&S.settings.food;$('#foodstop').hidden=!y;$('#rest').hidden=y}))}}
+function rerender(){const y=scrollY;route();scrollTo(0,y)}
+addEventListener('hashchange',()=>{closeModal();route();scrollTo(0,0)});
+
+function emailPreview(to,subj,body){modal(`<h3>Email sent</h3><p class="muted">On the live site this goes out automatically. Here's what the client sees:</p><div class="email"><div class="hd">From: Elite Academics Pro &lt;eliteacademics1@gmail.com&gt;<br>To: ${esc(to)}<br>Subject: ${esc(subj)}</div>${body}</div><div class="row" style="margin-top:16px"><button data-act="close">Done</button></div>`)}
+
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-act],[data-tab],[data-sel]');if(!t)return;
+if(t.id==='mod'&&e.target!==t)return;
+if(t.dataset.tab){ui.aTab=t.dataset.tab;ui.sel=null;if(t.dataset.pf)ui.pf=t.dataset.pf;return rerender()}
+if(t.dataset.sel!==undefined&&!t.dataset.act){ui.sel=t.dataset.sel||null;rerender();return scrollTo(0,0)}
+const a=t.dataset.act,id=t.dataset.id;
+const C=()=>S.clients.find(x=>x.id===id);
+if(a==='again'){applyDone=null;route()}
+else if(a==='vagain'){vinDone=null;route()}
+else if(a==='alogin'){ui.adminIn=true;route()}
+else if(a==='alogout'){ui.adminIn=false;route()}
+else if(a==='as'){ui.clientId=id;route()}
+else if(a==='clogin'){const em=$('#le').value.trim().toLowerCase();const c=S.clients.find(x=>x.email&&x.email.toLowerCase()===em);if(c){ui.clientId=c.id;route()}else toast('No portal account with that email. Try a sample client below.')}
+else if(a==='clogout'){ui.clientId=null;route()}
+else if(a==='dl')toast('On the live site this downloads the file.');
+else if(a==='view')toast('On the live site this opens the document.');
+else if(a==='print')toast('On the live site this opens the document ready to print.');
+else if(a==='dlall')toast('On the live site this downloads every document in one zip file, named by business.');
+else if(a==='vinpaid'){const c=C();c.vin.paid=t.dataset.v==='1';const fee=parseFloat(S.settings.vinFee);if(c.vin.paid&&fee>0&&!c.vin.plRec){c.vin.plRec=true;S.pl.push({id:Date.now(),d:today(),t:'in',c:'BIN registration fees',desc:c.biz,a:fee});toast('Marked paid and $'+fee+' added to your P&L.')}save();rerender()}
+else if(a==='vinoff'){C().vin=null;save();rerender()}
+else if(a==='vinon'){C().vin={status:0,number:'',paid:false};save();rerender()}
+else if(a==='close')closeModal();
+else if(a==='readone'){S.alerts.find(x=>String(x.id)===id).read=true;save();rerender()}
+else if(a==='readall'){S.alerts.forEach(x=>x.read=true);save();rerender()}
+else if(a==='openalert'){const al=S.alerts.find(x=>String(x.id)===id);al.read=true;save();ui.aTab=al.go[0]==='A'?'apps':'clients';ui.sel=al.go;rerender();scrollTo(0,0)}
+else if(a==='plprint')plPrintModal();
+else if(a==='doprint'){let ok=true;try{window.print()}catch(err){ok=false}setTimeout(()=>{const n=$('#prnote');if(n)n.textContent='If no print window opened, this preview viewer is blocking printing. Use the Download button if shown. Printing works normally on the live site.'},800)}
+else if(a==='dostmt'){capUse('downloads').then(d=>{if(!d)return toast('Download is not available here.');const y=ui.plYear,m=ui.plMonth;d.save({filename:'Elite-Academics-Pro-PL-'+y+(m?'-'+m:'')+'.html',data:stmtFile()}).then(()=>toast('Saved. Open the file to print it or save it as a PDF.')).catch(()=>toast('Download was cancelled.'))})}
+else if(a==='approve'&&S.apps.find(v=>v.id===id).kind==='vin'){const x=S.apps.find(v=>v.id===id);x.status='approved';
+ const vin={status:0,number:'',paid:false};
+ let cl=S.clients.find(c=>c.email&&c.email.toLowerCase()===x.email.toLowerCase());
+ if(cl)cl.vin=vin;else{cl={id:'C'+(++S.seq),biz:x.names[0],owner:x.owner,email:x.email,phone:x.phone,island:x.island,lic:x.bin.lic||'',stage:0,paid:true,method:'',docs:[],licence:null,assisted:false,vin,vinOnly:true};S.clients.push(cl)}
+ save();rerender();emailPreview(x.email,'Your BIN registration request is approved',`<p>Hi ${esc(x.owner.split(' ')[0])},</p><p>Elite Academics Pro will register <b>${esc(x.names[0])}</b> on One Tax Bahamas for your new BIN. The fee is ${S.settings.vinFee?'$'+esc(S.settings.vinFee):'to be confirmed'}, payable by cash or bank transfer. Upload your proof of payment in your client portal, and we'll let you know your BIN as soon as it's issued.</p><p><a class="btn" href="#portal">Open my client portal</a></p><p>Parishka Dean<br>+1 (242) 553-5108</p>`)}
+else if(a==='approve'){const x=S.apps.find(v=>v.id===id);x.status='approved';
+ const cid='C'+(++S.seq);S.clients.push({id:cid,biz:x.names[0],owner:x.owner,email:x.email,phone:x.phone,island:x.island,lic:'',stage:0,paid:false,method:'',docs:[],licence:null,assisted:false,fromApp:x.id,vin:null});save();rerender();
+ emailPreview(x.email,'Your application has been approved',`<p>Hi ${esc(x.owner.split(' ')[0])},</p><p>Good news! Elite Academics Pro has approved your application for <b>${esc(x.names[0])}</b>.</p><p>Use the button below to set your password and open your client portal. There you can upload any remaining documents and your proof of payment (cash or bank transfer).</p><p><a class="btn" href="#portal">Open my client portal</a></p><p>Parishka Dean<br>+1 (242) 553-5108</p>`)}
+else if(a==='decline'){const x=S.apps.find(v=>v.id===id);
+ modal(`<h3>Decline ${esc(x.names[0])}?</h3><div class="f"><label for="dnote">Reason (included in the email, optional)</label><textarea id="dnote"></textarea></div><div class="row"><button data-act="decline2" data-id="${x.id}">Decline and email them</button><button class="alt" data-act="close">Cancel</button></div>`)}
+else if(a==='decline2'){const x=S.apps.find(v=>v.id===id);x.status='declined';x.note=$('#dnote').value;save();closeModal();rerender();toast('Declined. '+x.owner+' has been emailed.')}
+else if(a==='paid'){const c=C();c.paid=t.dataset.v==='1';const fee=parseFloat(S.settings.renewFee);if(c.paid&&fee>0&&!c.plRec){c.plRec=true;S.pl.push({id:Date.now(),d:today(),t:'in',c:'Renewal fees',desc:c.biz,a:fee});toast('Marked paid and $'+fee+' added to your P&L.')}save();rerender()}
+else if(a==='newclient')modal(clientForm())
+else if(a==='edit')modal(clientForm(C()))
+else if(a==='delpl'){S.pl=S.pl.filter(r=>String(r.id)!==id);save();rerender()}
+});
+document.addEventListener('click',e=>{if(e.target.id==='mod')closeModal()});
+$('#reset').addEventListener('click',()=>{S=seed();save();ui={...ui,sel:null,clientId:null};applyDone=null;closeModal();route();toast('Sample data reset.')});
+
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id==='q'||t.id==='pf'){ui[t.id]=t.value;rerender()}
+else if(t.id==='ply'){ui.plYear=+t.value;rerender()}
+else if(t.id==='plm'){ui.plMonth=t.value;$('#stmtbox').innerHTML=statement(ui.plYear,ui.plMonth)}
+else if(t.id==='stage'){const c=S.clients.find(x=>x.id===t.dataset.id);c.stage=+t.value;save();toast('Saved. '+c.owner+' can see this in their portal.')}
+else if(t.id==='binst'){const c=S.clients.find(x=>x.id===t.dataset.id);c.vin.status=+t.value;save();toast('BIN status saved.')}
+else if(t.id==='binno'){const c=S.clients.find(x=>x.id===t.dataset.id);c.vin.number=t.value.trim();if(c.vin.number)c.vin.status=2;save();rerender();toast('BIN number saved. The client can see it in their portal.')}
+else if(t.id==='method'){const c=S.clients.find(x=>x.id===t.dataset.id);c.method=t.value;save()}
+else if(t.type==='file'&&t.files[0]){const f=t.files[0].name;
+ if(t.dataset.up!==undefined){const c=S.clients.find(x=>x.id===ui.clientId);c.docs.push({n:S.settings.docsRenew[+t.dataset.up],f,by:'Client',d:today()});alertP(c.biz+' uploaded: '+S.settings.docsRenew[+t.dataset.up],c.id);if(c.stage===0&&S.settings.docsRenew.every(n=>c.docs.find(d=>d.n===n)))c.stage=1;save();rerender();toast('Uploaded. Parishka has been notified.')}
+ else if(t.id==='payfile'){const c=S.clients.find(x=>x.id===ui.clientId);c.method=$('#pm').value;c.docs.push({n:'Proof of payment',f,by:'Client',d:today()});alertP(c.biz+' sent proof of payment ('+c.method+')',c.id);save();rerender();toast('Thank you. Parishka will confirm your payment.')}
+ else if(t.dataset.aup!==undefined){const c=S.clients.find(x=>x.id===t.dataset.id);const need=S.settings.docsRenew.concat(['Proof of payment']);c.docs.push({n:need[+t.dataset.aup],f,by:'Parishka',d:today()});save();rerender()}
+ else if(t.dataset.lic){const c=S.clients.find(x=>x.id===t.dataset.lic);c.licence={f,d:today()};c.stage=3;save();rerender();if(c.email)emailPreview(c.email,'Your '+NEXT+' business licence is ready',`<p>Hi ${esc(c.owner.split(' ')[0])},</p><p>Your new business licence for <b>${esc(c.biz)}</b> is ready. Log in to your portal to download it.</p><p><a class="btn" href="#portal">Download my licence</a></p><p>Parishka Dean</p>`);else toast('Licence saved. This client has no email, so print it for them.')}
+}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;clearTimeout(ui.qt);ui.qt=setTimeout(()=>{rerender();const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)}});
+
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;const fd=new FormData(f);
+if(f.id==='appform'){const v=Object.fromEntries(fd);const miss=['n1','n2','n3','activity','settlement','owner','email','phone'].filter(k=>!String(v[k]||'').trim());
+ const err=$('#err');if(miss.length||!$('#decl').checked){err.hidden=false;err.textContent=miss.length?'Please fill in the fields marked with *.':'Please tick the declaration.';(miss.length?f[miss[0]]:$('#decl')).focus();return}
+ const docs=S.settings.docsNew.map((_,i)=>f['doc'+i].files[0]?.name).filter(Boolean);
+ const x={id:'A'+(++S.seq),date:today(),names:[v.n1,v.n2,v.n3],type:v.type,activity:v.activity,island:v.island,settlement:v.settlement,owner:v.owner,email:v.email,phone:v.phone,nib:v.nib,tin:v.tin,staff:v.staff,docs,status:'pending'};
+ S.apps.unshift(x);alertP('New licence application: '+x.names[0],x.id);save();applyDone=x;route();scrollTo(0,0)}
+else if(f.id==='vinform'){const v=Object.fromEntries(fd);const err=$('#verr');
+ const miss=['legal','owner','email','phone'].filter(k=>!String(v[k]||'').trim());
+ if(miss.length||!$('#vdecl').checked){err.hidden=false;err.textContent=miss.length?'Please fill in the fields marked with *.':'Please tick the declaration.';return}
+ const docs=S.settings.docsVin.map((_,i)=>f['vd'+i].files[0]?.name).filter(Boolean);
+ const x={id:'A'+(++S.seq),kind:'vin',date:today(),names:[v.legal],owner:v.owner,email:v.email,phone:v.phone,island:v.island,bin:{btype:v.btype,lic:v.lic,tin:v.tin,nib:v.nib,addr:v.addr,rep:true},docs,status:'pending'};
+ S.apps.unshift(x);alertP('New BIN registration request: '+x.names[0],x.id);save();vinDone=x;route();scrollTo(0,0)}
+else if(f.id==='inqf'){const v=Object.fromEntries(fd);if(!v.n.trim()||!v.c.trim()||!v.m.trim())return toast('Please fill in your name, contact and message.');
+ S.inq=S.inq||[];S.inq.unshift({...v,d:today()});alertP('New question from '+v.n+' ('+v.s+'): "'+v.m.slice(0,80)+'" Reply to '+v.c,null);f.reset();toast('Thank you. Parishka will get back to you soon.')}
+else if(f.id==='cform'){const v=Object.fromEntries(fd);if(!v.biz.trim()||!v.owner.trim())return toast('Business and owner name are needed.');
+ if(f.dataset.id){Object.assign(S.clients.find(x=>x.id===f.dataset.id),v)}else{const id='C'+(++S.seq);S.clients.push({id,...v,stage:0,paid:false,method:'',docs:[],licence:null,assisted:!v.email});ui.sel=id}
+ save();closeModal();rerender();toast('Client saved.')}
+else if(f.id==='plf'){const v=Object.fromEntries(fd);const a=parseFloat(String(v.a).replace(/[$,]/g,''));if(!(a>0))return toast('Enter an amount.');
+ S.pl.push({id:Date.now(),d:v.d||today(),t:v.t,c:v.c,desc:v.desc,a});ui.plYear=+(v.d||today()).slice(0,4);save();rerender();toast('Added.')}
+else if(f.id==='setf'){const v=Object.fromEntries(fd);const s=S.settings;s.fee=v.fee.trim();s.renewFee=v.renewFee.trim();s.vinFee=v.vinFee.trim();s.email=v.email.trim();s.food=!!v.food;
+ s.docsNew=v.docsNew.split('\n').map(x=>x.trim()).filter(Boolean);s.docsRenew=v.docsRenew.split('\n').map(x=>x.trim()).filter(Boolean);s.docsVin=v.docsVin.split('\n').map(x=>x.trim()).filter(Boolean);save();toast('Settings saved. The public site now shows them.')}
+});
+route();
+}
+</script>
+</body>
+</html>
